@@ -1,0 +1,36 @@
+<html>
+    <head>
+        <title>example_usage</title>
+    </head>
+    <body>
+        <h1>Beispiel-Html für externe Api-Nutzung</h1>
+        <div id="fact"></div>
+        <form action="https://jsonplaceholder.typicode.com/posts" method="post">
+            <label for="comment">Kommentar</label>
+            <input type="text" id="comment" name="comment">
+            <input type="submit" value="Submit">
+        </form>
+        <div id="news"></div>
+    </body>
+    <script>
+        // fetch and show Fact
+        const factElement = document.getElementById('fact');
+        const factRequestOptions = {
+            method: 'GET',
+            headers: { 'Content-Type': 'application/json' }
+        };
+        fetch('https://uselessfacts.jsph.pl/random.json?language=de', factRequestOptions)
+            .then(response => response.json())
+            .then(data => factElement.innerHTML = data.text );
+
+        // fetch and show Title of Article
+        const newsElement = document.getElementById('news');
+        const newsRequestOptions = {
+            method: 'GET',
+            headers: { 'Content-Type': 'application/json' }
+        };
+        fetch('https://api.spaceflightnewsapi.net/v3/articles?_limit=1', newsRequestOptions)
+            .then(response => response.json())
+            .then(data => newsElement.innerHTML = data[0].title );
+    </script>
+</html>

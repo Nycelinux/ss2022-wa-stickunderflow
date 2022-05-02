@@ -1,0 +1,149 @@
+<html>
+    <head>
+        <title>rest_api_intern</title>
+    </head>
+    <body>
+        <h1>Rest-Api Dokumentation für eigene Apis</h1>
+        <details>
+            <summary>Define Business Objectives</summary>
+            <div>                
+                <p>Problem: Nutzer wollen sich über IT-Probleme austauschen</p>
+                <p>Impact: Jeder kann Lösungen einbringen und durch Kommentare mit Voting-System kann für jedes Problem die beste Lösung gefunden werden.</p>
+                <p>User Stories:</p>
+                <ol>
+                    <li>
+                        <p>Als ein eingeloggter Nutzer möchte ich Posts schreiben, damit andere mir durch Kommentare helfen können.</p>
+                    </li>
+                    <li>
+                        <p>Als ein eingeloggter Nutzer möchte ich Kommentare unter Posts schreiben, damit ich anderen Nutzern helfen kann.</p>
+                    </li>
+                    <li>
+                        <p>Als ein eingeloggter Nutzer möchte ich Posts Up- bzw. Downvoten, damit der Post mehr oder weniger Aufmerksamkeit bekommt.</p>
+                    </li>
+                    <li>
+                        <p>Als ein eingeloggter Nutzer möchte ich Kommentare Up- bzw. Downvoten, damit hilfreiche Kommentare beachtet werden.</p>
+                    </li>
+                    <li>
+                        <p>Es sollen über die Webseite neue Nutzer angemeldet werden, damit Posts und Kommentare zugeordnet sind.</p>
+                    </li>
+                    <li>
+                        <p>Als eingeloggter Nutzer möchte ich mir Posts anzeigen lassen, um anderen zu helfen.</p>
+                    </li>
+                    <li>
+                        <p>Als Nutzer möchte ich mir nach Stichwort gefilterte Posts anzeigen lassen, um Lösungen für ein ähnliches Problem zu finden.</p>
+                    </li>
+                    <li>
+                        <p>Als eingeloggter Nutzer möchte ich mir Kommentare unter einem Post anzeigen lassen, damit ich Lösungen für ein ähnliches Problem finde.</p>
+                    </li>
+                    <li>
+                        <p>Als eingeloggter Nutzer möchte ich meinen Account löschen.</p>
+                    </li>
+                </ol>
+            </div>
+        </details>
+        <details>
+            <summary>API Specification Template</summary>
+            <div>                
+                <p>Title: StickUnderflow</p>
+                <p>Authors: Christopher Orth & Celina Ludwigs</p>
+                <p>Solution: Unser Forum wird der Platz für alle IT-Problem-Fragen</p>
+            </div>
+        </details>
+        <details>
+            <summary>End-Points</summary>
+            <div>
+                <p>Base-URL: "http://stickunderflow.de/"</p>
+                <h3>/GET</h3>
+                <ul>
+                    <li>
+                        <p>/v1/posts</p>
+                        <p>get all posts</p>
+                        <p>Parameter:</p>
+                            <ul>
+                                <li>[optional] limit "number - sets the limit of posts"</li>
+                                <li>[optional] topic "string - query for search"</li>
+                            </ul>
+                    </li>
+                    <li>
+                        <p>/v1/comments</p>
+                        <p>get all comments</p>
+                        <p>Parameter:</p>
+                        <ul>
+                            <li>[required] postId "string"</li>
+                            <li>[optional] limit "number - sets the limit of posts"</li>
+                        </ul>
+                    </li>
+                    <li>
+                        <p>/v1/users</p>
+                        <p>get user by Id</p>
+                        <p>Parameter:</p>
+                        <ul>
+                            <li>[required] userId "string"</li>
+                        </ul>
+                    </li>
+                </ul>
+                <h3>/POST</h3>
+                <ul>
+                    <li>
+                        <p>/v1/posts</p>
+                        <p>push a new post</p>
+                        <p>Parameter:</p>
+                        <ul>
+                            <li>[required] title "string"</li>
+                            <li>[required] body "string - text in post"</li>
+                            <li>[required] userId "string"</li>
+                        </ul>
+                    </li>
+                    <li>
+                        <p>/v1/comments</p>
+                        <p>push a new comment</p>
+                        <p>Parameter:</p>
+                        <ul>
+                            <li>[required] title "string"</li>
+                            <li>[required] body "string - text in post"</li>
+                            <li>[required] userId "string"</li>
+                        </ul>
+                    </li>
+                    <li>
+                        <p>/v1/posts/feedback</p>
+                        <p>push a like to a post</p>
+                        <p>Parameter:</p>
+                        <ul>
+                            <li>[required] voting "'up' or 'down'"</li>
+                            <li>[required] userId "string"</li>
+                        </ul>
+                    </li>
+                    <li>
+                        <p>/v1/comments/feedback</p>
+                        <p>push a like to a comment</p>
+                        <p>Parameter:</p>
+                        <ul>
+                            <li>[required] voting "'up' or 'down'"</li>
+                            <li>[required] userId "string"</li>
+                        </ul>
+                    </li>
+                    <li>
+                        <p>/v1/users/create</p>
+                        <p>push a new user</p>
+                        <p>Parameter:</p>
+                        <ul>
+                            <li>[required] userName "string"</li>
+                            <li>[required] password "string - encoded password"</li>
+                            <li>[required] fullName "string"</li>
+                            <li>[required] email "string"</li>
+                            <li>[required] birthDate "string"</li>
+                        </ul>
+                    </li>
+                    <li>
+                        <p>/v1/users/delete</p>
+                        <p>delete a user by id</p>
+                        <p>Parameter:</p>
+                        <ul>
+                            <li>[required] userId "string"</li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </details>
+    </body>
+</html>
