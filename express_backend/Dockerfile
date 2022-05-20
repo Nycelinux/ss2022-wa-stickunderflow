@@ -18,7 +18,9 @@ COPY . .
 
 # Freigeben des Ports, unter dem der
 # Express-Server läuft
-EXPOSE 8001
+EXPOSE 10121
+EXPOSE 10122
+EXPOSE 10123
 
 # Starten des definierten npm-Scripts
 CMD [ "npm", "start" ]
