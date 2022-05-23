@@ -2,16 +2,82 @@
     <head>
         <title>ZP</title>
     </head>
-    <body>
-        <h1>Beispiel-Html für die Nutzung unserer Apis</h1>
-        <h2>1. API: Posts</h2>
-        <div id="ex_post"></div>
-        <h2>2. API: Comments</h2>
-        <div id="ex_comment"></div>
-        <h2>3. API: Add</h2>
-        <input id="number1" type="number" value="3" oninput="onChange()">
-        <input id="number2" type="number" value="5" onchange="onChange()">
-        <div id="ex_add"></div>
+    <body style="padding-left: 30px;">
+        <h1>Zwischenpräsentation 24.05.2022</h1>
+        <img src="2022-05-24/f1.jpg" alt="titelfolie">
+        <img src="2022-05-24/f2.jpg">
+        <img src="2022-05-24/f3.jpg">
+        <img src="2022-05-24/f4.jpg">
+        <img src="2022-05-24/f5.jpg">
+        <h2>End-Points</h2>
+        <div style="padding-left: 30px;">
+            <div>
+                <img src="2022-05-24/f6.jpg">
+                <h3>1. API: Posts</h3>
+                <p>Base-URL: "http://localhost:10121/"</p>
+                <h4>/GET</h4>
+                <p>/v1/posts</p>
+                <p>get all posts</p>
+                <p>Parameter:</p>
+                <ul>
+                    <li>[optional] limit "number - sets the limit of posts"</li>
+                    <li>[optional] topic "string - query for search"</li>
+                </ul>
+                <p><br>Result:<br>[{"id":"1","title":"title 1","text":"lora ipsum","userId":"1","tags":["test","warum"]},{"id":"2","title":"title2","text":"ipsum lora","userId":"3","tags":["hae","was"]}]</p>
+                <div style="padding-left: 30px;">
+                    <p>Beispiel:</p>
+                    <div style="padding-left: 30px;">
+                        <div id="ex_post"></div>
+                    </div>
+                </div>
+            </div>
+            <div>
+                <img src="2022-05-24/f7.jpg">
+                <h3>2. API: Comments</h3>
+                <p>Base-URL: "http://localhost:10122/"</p>
+                <h4>/GET</h4>
+                <p>/v1/comments</p>
+                <p>get all comments from a post</p>
+                <p>Parameter:</p>
+                <ul>
+                    <li>[required] postId "string"</li>
+                    <li>[optional] limit "number - sets the limit of posts"</li>
+                </ul>
+                <p><br>Result:<br>[{"id":"1","title":"commenttitle
+                    1","text":"warum","userId":"3","postId":"1","upVoteUserIds":[],"downVoteUserIds":[]},{"id":"2","title":"commenttitle
+                    2","text":"warum","userId":"2","postId":"1","upVoteUserIds":[],"downVoteUserIds":[]},{"id":"3","title":"commenttitle
+                    3","text":"warum","userId":"1","postId":"1","upVoteUserIds":[],"downVoteUserIds":[]},{"id":"4","title":"commenttitle
+                    4","text":"warum","userId":"2","postId":"1","upVoteUserIds":[],"downVoteUserIds":[]}]</p>
+                <div style="padding-left: 30px;">
+                    <p>Beispiel:</p>
+                    <div style="padding-left: 30px;">
+                        <div id="ex_comment"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div style="padding-left: 30px;">
+            <img src="2022-05-24/f8.jpg">
+            <h3>3. API: Add</h3>
+            <p>Base-URL: "http://localhost:10123/"</p>
+            <h4>/GET</h4>
+            <p>/v1/add</p>
+            <p>adds two integer numbers and returns the result</p>
+            <p>Parameter:</p>
+            <ul>
+                <li>[required] number1 "number - first summand"</li>
+                <li>[required] number2 "number - second summand"</li>
+            </ul>
+            <p><br>Result:<br>{"result":8}</p>
+            <div style="padding-left: 30px;">
+                <p>Beispiel:</p>
+                <div style="padding-left: 30px;">
+                    <input id="number1" type="number" value="3" oninput="onChange()">
+                    <input id="number2" type="number" value="5" onchange="onChange()">
+                    <div id="ex_add"></div>
+                </div>
+            </div>
+        </div>
     </body>
     <script>
         const examplePosts = [
