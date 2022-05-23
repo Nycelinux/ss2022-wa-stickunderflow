@@ -2,7 +2,7 @@
 FROM node:14
 
 # Erstellen des Anwendungsverzeichnisses
-WORKDIR /usr/src/express_backend
+WORKDIR /usr/src/app_express_backend/
 
 # Kopieren der Konfigurationsdateien
 # package.json und package-lock.json
@@ -14,7 +14,7 @@ RUN npm install
 # RUN npm install --production
 
 # Kopieren der Quelltextdateien
-COPY index.js /usr/src/express_backend
+COPY index.js ./
 
 # Freigeben des Ports, unter dem der
 # Express-Server läuft

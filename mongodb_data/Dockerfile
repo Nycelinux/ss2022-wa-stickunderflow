@@ -1,26 +1,28 @@
-# Definieren des Basis Docker Images
-FROM node:14
+#
+# MongoDB Dockerfile
+#
+# https://github.com/dockerfile/mongodb
+#
 
-# Erstellen des Anwendungsverzeichnisses
-WORKDIR /usr/src/mongodb_data
+# Pull base image.
+FROM dockerfile/ubuntu
 
-# Kopieren der Konfigurationsdateien
-# package.json und package-lock.json
-COPY package*.json ./
+# Install MongoDB.
+RUN \
+  apt-key adv --keyserver hkp://keyserver.ubuntu.com:80 --recv 7F0CEB10 && \
+  echo 'deb http://downloads-distro.mongodb.org/repo/ubuntu-upstart dist 10gen' > /etc/apt/sources.list.d/mongodb.list && \
+  apt-get update && \
+  apt-get install -y mongodb-org && \
+  rm -rf /var/lib/apt/lists/*
 
-# Installieren der Abhängigkeiten
-RUN npm install
-# Alternativ im Produktivsystem:
-# RUN npm install --production
+# Define mountable directories.
+VOLUME ["/data/db"]
 
-# Kopieren der Quelltextdateien
-COPY index.js /usr/src/mongodb_data
+# Define working directory.
+WORKDIR /usr/src/app_mongodb_data
 
-# Freigeben des Ports, unter dem der
-# Express-Server läuft
-EXPOSE 10125
+# Define default command.
+CMD ["mongod"]
 
-# Starten des definierten npm-Scripts
-CMD [ "npm", "start" ]
-# Alternativ Starten im Debug-Modus
-# CMD [ "npm", "start:debug" ]
+# Expose ports
+EXPOSE 101125

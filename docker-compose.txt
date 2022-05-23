@@ -8,8 +8,8 @@ services:
       - MONGO_INITDB_ROOT_USERNAME=docker
       - MONGO_INITDB_ROOT_PASSWORD=mongopw
     ports:
-      - 10124:10124
+      - 10125:27017
     volumes:
       - data:/data/db
   myapp:
-    image: react_frontend
+    image: mongodb_data

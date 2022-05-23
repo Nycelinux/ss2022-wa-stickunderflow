@@ -1,0 +1,19 @@
+volumes:
+  data:
+
+services:
+  mongodb_data:
+      build: ./mongodb_data
+      environment:
+        - MONGO_INITDB_ROOT_USERNAME=docker
+        - MONGO_INITDB_ROOT_PASSWORD=mongopw
+      ports:
+        - 10125:10125
+      volumes:
+        - "/data/db"
+  express_backend:
+    build: ./express_backend
+    ports:
+      - "10121:10121"
+      - "10122:10122"
+      - "10123:10123"
