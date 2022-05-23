@@ -1,0 +1,96 @@
+<html>
+    <head>
+        <title>ZP</title>
+    </head>
+    <body>
+        <h1>Beispiel-Html für die Nutzung unserer Apis</h1>
+        <h2>1. API: Posts</h2>
+        <div id="ex_post"></div>
+        <h2>2. API: Comments</h2>
+        <div id="ex_comment"></div>
+        <h2>3. API: Add</h2>
+        <input id="number1" type="number" value="3" oninput="onChange()">
+        <input id="number2" type="number" value="5" onchange="onChange()">
+        <div id="ex_add"></div>
+    </body>
+    <script>
+        const examplePosts = [
+            {
+                id: "1",
+                title: "title 1",
+                text: "lora ipsum",
+                userId: "1",
+                tags: ["test", "warum"]
+            },
+            {
+                id: "2",
+                title: "title 2",
+                text: "ipsum lora",
+                userId: "3",
+                tags: ["hae", "was"]
+            }
+        ]
+
+        const exampleComments = [
+            {
+                id: "1",
+                title: "commenttitle 1",
+                text: "warum",
+                userId: "3",
+                postId: "1",
+                upVoteUserIds: [],
+                downVoteUserIds: []
+            },
+            {
+                id: "2",
+                title: "commenttitle 2",
+                text: "warum",
+                userId: "2",
+                postId: "1",
+                upVoteUserIds: [],
+                downVoteUserIds: []
+            },
+            {
+                id: "3",
+                title: "commenttitle 3",
+                text: "warum",
+                userId: "1",
+                postId: "1",
+                upVoteUserIds: [],
+                downVoteUserIds: []
+            },
+            {
+                id: "4",
+                title: "commenttitle 4",
+                text: "warum",
+                userId: "2",
+                postId: "1",
+                upVoteUserIds: [],
+                downVoteUserIds: []
+            }
+        ]
+        const postElement = document.getElementById('ex_post');
+        postElement.innerHTML = `
+        <p>Titel: ${examplePosts[0].title}</p>
+        <p>Inhalt: ${examplePosts[0].text}</p>
+        <p>Tags: ${examplePosts[0].tags}</p>
+        `;
+
+        const commentElement = document.getElementById('ex_comment');
+        commentElement.innerHTML = `
+        <p>Titel: ${exampleComments[0].title}</p>
+        <p>Inhalt: ${exampleComments[0].text}</p>
+        `;
+
+        function onChange() {
+            const addElement = document.getElementById('ex_add');
+            const number1 = parseInt(document.getElementById('number1').value);
+            const number2 = parseInt(document.getElementById('number2').value);
+            const result = number1 + number2;
+            addElement.innerHTML = `
+            <p>Ergebnis: ${result}</p>
+            `
+        }
+        onChange();
+    </script>
+</html>
