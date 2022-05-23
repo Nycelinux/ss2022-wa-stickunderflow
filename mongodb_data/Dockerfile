@@ -2,7 +2,7 @@
 FROM node:14
 
 # Erstellen des Anwendungsverzeichnisses
-WORKDIR /usr/src/app
+WORKDIR /usr/src/mongodb_data
 
 # Kopieren der Konfigurationsdateien
 # package.json und package-lock.json
@@ -14,7 +14,7 @@ RUN npm install
 # RUN npm install --production
 
 # Kopieren der Quelltextdateien
-COPY . .
+COPY index.js /usr/src/mongodb_data
 
 # Freigeben des Ports, unter dem der
 # Express-Server läuft
