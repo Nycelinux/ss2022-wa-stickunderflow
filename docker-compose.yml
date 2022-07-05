@@ -1,0 +1,51 @@
+version: '3.7'
+
+services:
+  database:
+    image: mongo
+    container_name: database_ss2022_wa_stickunderflow
+    restart: always
+    environment:
+      - MONGO_INITDB_ROOT_USERNAME=docker
+      - MONGO_INITDB_ROOT_PASSWORD=mongopw
+      - MONGO_API_USER=docker
+      - MONGO_API_PASSWORD=mongopw
+    volumes:
+      - database_ss2022_wa_stickunderflow:/data/db
+    ports:
+      - 10125:27017
+    networks:
+      - public
+
+  backend:
+    build: express_backend
+    container_name: backend_ss2022_wa_stickunderflow
+    restart: always
+    environment:
+      - MONGO_API_DATABASE=database
+      - MONGO_API_USER=docker
+      - MONGO_API_PASSWORD=mongopw
+    ports:
+      - "10121:10121"
+      - "10122:10122"
+      - "10123:10123"
+    networks:
+      - public
+      - private
+    depends_on:
+      - database
+
+  frontend:
+    build: react_frontend
+    container_name: frontend_ss2022_wa_stickunderflow
+    restart: always
+    environment:
+      - PORT=10124
+    ports:
+      - 10124:10124
+
+networks:
+  public:
+  private:
+volumes:
+  database_ss2022_wa_stickunderflow:
