@@ -1,26 +1,21 @@
 # Definieren des Basis Docker Images
-FROM node:14
+FROM node:lts-alpine
 
 # Erstellen des Anwendungsverzeichnisses
-WORKDIR /usr/src/app
-
-# Kopieren der Konfigurationsdateien
-# package.json und package-lock.json
-COPY package*.json ./
-
-# Installieren der Abhängigkeiten
-RUN npm install
-# Alternativ im Produktivsystem:
-# RUN npm install --production
+WORKDIR /var/frontendapp
 
 # Kopieren der Quelltextdateien
 COPY . .
 
-# Freigeben des Ports, unter dem der
+# Installieren der Abhängigkeiten
+RUN npm i
+
+# Freigeben des Ports, unter dem der 
 # Express-Server läuft
-EXPOSE 8001
+EXPOSE 10124
 
 # Starten des definierten npm-Scripts
-CMD [ "npm", "start" ]
+RUN [ "npm", "run", "build" ]
+CMD [ "npm", "run", "start" ]
 # Alternativ Starten im Debug-Modus
 # CMD [ "npm", "start:debug" ]
